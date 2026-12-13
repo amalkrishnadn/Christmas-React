@@ -29,6 +29,16 @@ export function Footer() {
           </Link>
         </div>
       </div>
+
+      <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-slate-400">
+        <p>
+          &copy; {new Date().getFullYear()} Winter Wonderland. Crafted by{' '}
+          <span className="inline-block rounded-full border border-gold/35 bg-gradient-to-r from-gold/20 via-candy-pink/20 to-icy-cyan/20 px-2.5 py-0.5 font-semibold text-amber-200 shadow-sm shadow-gold/15">
+            Amal Krishna DN
+          </span>
+          . All rights reserved.
+        </p>
+      </div>
     </footer>
   )
 }
