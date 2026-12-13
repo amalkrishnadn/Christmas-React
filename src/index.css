@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Mountains of Christmas", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-midnight: #060a18;
+  --color-midnight-card: #0c142c;
+  --color-midnight-light: #131f42;
+  --color-crimson: #e11d48;
+  --color-emerald-festive: #10b981;
+  --color-gold: #fbbf24;
+  --color-icy-cyan: #38bdf8;
+  --color-candy-pink: #f472b6;
+  --color-magic-purple: #a855f7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #060a18;
+    color: #f8fafc;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #060a18;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14), transparent 36%),
+      radial-gradient(circle at 82% 16%, rgba(168, 85, 247, 0.14), transparent 38%),
+      radial-gradient(circle at 50% 85%, rgba(225, 29, 72, 0.08), transparent 44%),
+      linear-gradient(180deg, #050814 0%, #091026 48%, #0d1633 100%);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+  }
+}
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(16, 26, 56, 0.72), rgba(9, 15, 34, 0.78));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow:
+    0 12px 36px -10px rgba(2, 6, 23, 0.75),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-nav {
+  background: rgba(6, 10, 24, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.text-gradient-festive {
+  background: linear-gradient(120deg, #fde68a 0%, #fbbf24 30%, #f472b6 65%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-aurora {
+  background: linear-gradient(120deg, #38bdf8 0%, #a855f7 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes bulb-twinkle {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-bulb {
+  animation: bulb-twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes star-pulse {
+  0%, 100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.96;
+  }
+}
+
+.animate-star {
+  animation: star-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-smoke {
+  animation: smoke-rise 4.2s ease-out infinite;
+}
+
+.paused-animations * {
+  animation-play-state: paused !important;
+}
+
+/* 3D card flip helpers for Advent Calendar */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-bulb,
+  .animate-star,
+  .animate-smoke {
+    animation: none !important;
+  }
+}
